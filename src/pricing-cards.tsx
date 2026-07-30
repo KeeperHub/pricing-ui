@@ -206,9 +206,11 @@ function Card({
   onTierChange?: (cardId: string, tierKey: string) => void;
 }): ReactElement {
   const hasTiers = Boolean(card.tiers && card.tiers.length > 0);
-  const [tierKey, setTierKey] = useState<string | undefined>(
+  const [internalTierKey, setInternalTierKey] = useState<string | undefined>(
     card.tiers?.[0]?.key
   );
+  // Controlled when card.tierKey is set; otherwise self-managed.
+  const tierKey = card.tierKey ?? internalTierKey;
 
   const selectedTier =
     card.tiers?.find((tier) => tier.key === tierKey) ?? card.tiers?.[0];
@@ -220,7 +222,9 @@ function Card({
   const subtitleAccent = Boolean(card.highlight) && !hasTiers;
 
   function changeTier(key: string): void {
-    setTierKey(key);
+    if (card.tierKey === undefined) {
+      setInternalTierKey(key);
+    }
     onTierChange?.(card.id, key);
   }
 

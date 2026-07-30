@@ -47,6 +47,13 @@ export type PricingCard = {
   fixedMetrics?: PricingMetric[];
   /** Tiered pricing; the card shows a selector and derives price + metrics. */
   tiers?: PricingTier[];
+  /**
+   * Controlled selected tier key. When set, the card renders this tier and
+   * defers selection to the consumer (pair with PricingCards' onTierChange).
+   * When omitted, the card manages its own selection, defaulting to the first
+   * tier.
+   */
+  tierKey?: string;
   cta: PricingCardCta;
   footnote?: string;
 };

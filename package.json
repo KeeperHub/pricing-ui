@@ -1,6 +1,6 @@
 {
   "name": "keeperhub-pricing-ui",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Shared KeeperHub pricing cards and comparison table. Single source of truth for the app and the marketing landing.",
   "license": "UNLICENSED",
   "private": false,
