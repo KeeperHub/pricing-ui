@@ -1,4 +1,4 @@
-# @keeperhub/pricing-ui
+# keeperhub-pricing-ui
 
 Shared pricing cards and comparison table for the KeeperHub app and the marketing landing. One source of truth for both the look and the pricing data.
 
@@ -15,8 +15,8 @@ import {
   defaultPricingCards,
   defaultComparisonColumns,
   defaultComparisonRows,
-} from "@keeperhub/pricing-ui";
-import "@keeperhub/pricing-ui/styles.css"; // import once, near your root
+} from "keeperhub-pricing-ui";
+import "keeperhub-pricing-ui/styles.css"; // import once, near your root
 ```
 
 Both components are controlled and presentational: they render from data props and delegate every interaction to handlers you pass in. Pass nothing and they render the bundled defaults.
@@ -76,8 +76,9 @@ The package publishes to GitHub Packages; the data publishes to GitHub Pages. Bo
 
 1. Create the `KeeperHub/pricing-ui` repo and push this folder to `main`.
 2. In the repo settings, enable **Pages** with source "GitHub Actions". The `deploy-data.yml` workflow then serves `pricing-data.json` at `https://keeperhub.github.io/pricing-ui/pricing-data.json`.
-3. To publish a package version: bump `version` in `package.json`, tag it (`git tag v0.1.0 && git push --tags`). The `publish-package.yml` workflow builds and publishes to GitHub Packages using the built-in `GITHUB_TOKEN` (no extra secret needed to publish).
-4. Consumer repos (app, landing) install `@keeperhub/pricing-ui` from GitHub Packages. Each needs an `.npmrc` with `@keeperhub:registry=https://npm.pkg.github.com` and, in CI, a token with `read:packages` so the install can authenticate.
+3. Add an `NPM_TOKEN` secret to this repo (an npm automation token for the account or org that owns the package name).
+4. To publish a version: bump `version` in `package.json`, tag it (`git tag v0.1.0 && git push --tags`). The `publish-package.yml` workflow builds and publishes to the public npm registry.
+5. Consumer repos (app, landing) install it like any public npm package (`pnpm add keeperhub-pricing-ui`). No auth token, no `.npmrc`, and it installs unchanged inside Docker builds and CI.
 
 ## Local development
 
