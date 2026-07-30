@@ -1,0 +1,39 @@
+name: Deploy pricing data to Pages
+
+# Publishes pricing-data.json to GitHub Pages whenever the data changes.
+# Both apps fetch the published URL at runtime (server-side, ISR), so a data
+# edit reflects on both pages with no app redeploy.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - pricing-data.json
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble site
+        run: |
+          mkdir -p _site
+          cp pricing-data.json _site/pricing-data.json
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
