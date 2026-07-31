@@ -79,7 +79,7 @@
     "rows": [
       { "label": "Executions / month", "cells": { "free": "5,000", "pro": { "value": "25,000", "gain": "+20,000" }, "business": { "value": "250,000", "gain": "+245,000" }, "enterprise": "Custom" } },
       { "label": "Per extra execution", "cells": { "free": "$0.01", "pro": "$0.0020", "business": "$0.0015", "enterprise": "Custom" } },
-      { "label": "Sponsored gas", "cells": { "free": "$1/mo", "pro": "$5/mo", "business": "$25/mo", "enterprise": "Custom" } },
+      { "label": "Sponsored gas", "cells": { "free": "$1/mo", "pro": { "value": "$5/mo", "gain": "+$4/mo" }, "business": { "value": "$25/mo", "gain": "+$24/mo" }, "enterprise": "Custom" } },
       { "label": "Chains", "cells": { "free": "All EVM + Solana", "pro": "All EVM + Solana", "business": "All EVM + Solana", "enterprise": "All EVM + Solana" } },
       { "label": "Triggers", "cells": { "free": "Standard", "pro": "Advanced", "business": "Advanced + Custom", "enterprise": "Custom" } },
       { "label": "API", "cells": { "free": "Rate-limited", "pro": "Full", "business": "Full", "enterprise": "Full" } },
