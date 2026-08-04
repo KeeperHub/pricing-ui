@@ -17,6 +17,23 @@ type Derived = {
   metrics: PricingMetric[];
 };
 
+const MONTHS_PER_YEAR = 12;
+
+/**
+ * The subtitle under a tiered card's headline price. The toggle already states
+ * which interval is selected, so this says what the customer is charged for it:
+ * on annual, the yearly total that lands on the card; on monthly, the cheaper
+ * annual rate as a reason to switch. It never advertises the price of the
+ * interval that is not selected.
+ */
+function tierSubtitle(tier: PricingTier, interval: BillingInterval): string {
+  if (interval === "annual") {
+    const yearly = tier.annualPrice * MONTHS_PER_YEAR;
+    return `billed annually at $${yearly.toLocaleString("en-US")}`;
+  }
+  return `$${tier.annualPrice}/mo billed annually`;
+}
+
 function derive(
   card: PricingCard,
   tier: PricingTier | undefined,
@@ -24,12 +41,10 @@ function derive(
 ): Derived {
   if (tier) {
     const main = interval === "annual" ? tier.annualPrice : tier.monthlyPrice;
-    const alt = interval === "annual" ? tier.monthlyPrice : tier.annualPrice;
-    const billed = interval === "annual" ? "billed monthly" : "billed annually";
     return {
       priceAmount: `$${main}`,
       priceSuffix: "/mo",
-      subtitle: `$${alt}/mo ${billed}`,
+      subtitle: tierSubtitle(tier, interval),
       metrics: [
         { label: "Executions", value: tier.executions },
         { label: "Gas credits", value: tier.gas },
